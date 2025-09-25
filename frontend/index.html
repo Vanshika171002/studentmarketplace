@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-store"></i> Student Marketplace
+        </div>
+        <div class="nav-links">
+            <button id="loginBtn" class="login-btn">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+            <button id="logoutBtn" class="login-btn" style="display:none;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="option-selection">
+            <button id="buyerBtn" class="option-btn active">Buyer</button>
+            <button id="sellerBtn" class="option-btn">Seller</button>
+        </div>
+
+        <div id="buyerSection" class="section-content active">
+            <h2>🛒 Buyer's Cart</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="algebra.jpg" alt="Textbook" class="product-image">
+                    <h3>College Algebra Textbook</h3>
+                    <p class="product-price">Rs. 200</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <img src="drafter.jpg" alt="Drafter" class="product-image">
+                    <h3>Technical Drafter Set</h3>
+                    <p class="product-price">Rs. 550</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <img src="LabCoat.jpg" alt="Pen Holder" class="product-image">
+                    <h3>Lab Coat</h3>
+                    <p class="product-price">Rs. 370</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <img src="EG.jpg" alt="Notebook" class="product-image">
+                    <h3>EG Textbook</h3>
+                    <p class="product-price">Rs. 150</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="sellerSection" class="section-content">
+            <h2>📦 Seller's Dashboard</h2>
+            <div class="upload-form-container">
+                <form id="uploadForm">
+                    <div class="form-group">
+                        <label for="productName">Product Name</label>
+                        <input type="text" id="productName" name="productName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productPrice">Price</label>
+                        <input type="number" id="productPrice" name="productPrice" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productImage">Product Image</label>
+                        <input type="file" id="productImage" name="productImage" accept="image/*" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productDescription">Description</label>
+                        <textarea id="productDescription" name="productDescription" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Upload Item</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="auth-tabs">
+                <button id="loginTab" class="tab-btn active">Login</button>
+                <button id="registerTab" class="tab-btn">Register</button>
+            </div>
+            <div id="loginForm" class="auth-form active">
+                <h3>Student Login</h3>
+                <form autocomplete="off">
+                    <div class="form-group">
+                        <label for="studentId">Student ID / Email</label>
+                        <input type="text" id="studentId" name="studentId" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required autocomplete="new-password">
+                    </div>
+                    <button type="submit" class="submit-btn">Login</button>
+                </form>
+            </div>
+            <div id="registerForm" class="auth-form">
+                <h3>Student Registration</h3>
+                <form autocomplete="off">
+                    <div class="form-group">
+                        <label for="regStudentId">Student ID / Email</label>
+                        <input type="text" id="regStudentId" name="regStudentId" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" name="regPassword" required autocomplete="new-password">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required autocomplete="new-password">
+                    </div>
+                    <button type="submit" class="submit-btn">Register</button>
+                </form>
+            </div>
+            <!-- NEW: OTP Verification Form -->
+            <div id="otpForm" class="auth-form">
+                <h3>Enter OTP</h3>
+                <p id="otpMessage">An OTP has been sent to your email. Please check your inbox and type the code below.</p>
+                <form>
+                    <div class="form-group">
+                        <label for="otpCode">One-Time Password (OTP)</label>
+                        <input type="text" id="otpCode" name="otpCode" required maxlength="6">
+                    </div>
+                    <button type="submit" class="submit-btn">Verify OTP</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
